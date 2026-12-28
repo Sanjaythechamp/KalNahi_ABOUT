@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Download, Mic } from 'lucide-react';
 import s from './about.module.css';
-import { APP } from './site';
+import { APP, BASE } from './site';
 
 // The opening card: the name split around a phone, and a mic button that plays a short scripted demo on that phone.
 // The demo records nothing. It shows the three moments of one task: you say it, you check the plan, kalNahi rings.
@@ -82,7 +82,7 @@ export default function Hero({ apk, brand, facts }: { apk: string; brand: ReactN
             {shots.map(([name, alt], n) => (
               <img
                 key={name}
-                src={'/guide/' + name + '.webp'}
+                src={BASE + '/guide/' + name + '.webp'}
                 alt={n === screen[stage] ? alt : ''}
                 width={390}
                 height={844}

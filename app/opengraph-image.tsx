@@ -4,6 +4,8 @@ import { ImageResponse } from 'next/og';
 export const alt = 'kalNahi AI. The assistant that rings your phone when it is time.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
+// Drawn once when the site is built, so a host that serves plain files can serve it too.
+export const dynamic = 'force-static';
 
 const petals = [
   ['M18 39C-3 36-3 12 13 3c7-4 13 4 8 11Q9 29 18 39', '#ffffff'],

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react';
 import shots from './shots.json';
+import { BASE } from './site';
 
 // A one-minute walkthrough that plays by itself, like a video. Every scene is a real screen of the app,
 // with the control being used marked on it. The pictures and the marks are the app guide's.
@@ -129,7 +130,7 @@ export function Player({ auto = false }: { auto?: boolean }) {
         <div className="guide-shot" style={{ aspectRatio: shot.width + ' / ' + shot.height }}>
           {/* Every screen stays loaded, so changing scene is a fade and never a blank. */}
           {(Object.keys(shots) as (keyof typeof shots)[]).map((id) => (
-            <img key={id} src={'/guide/' + id + '.webp'} alt="" className={id === scene.shot ? 'on' : undefined} />
+            <img key={id} src={BASE + '/guide/' + id + '.webp'} alt="" className={id === scene.shot ? 'on' : undefined} />
           ))}
           {box && (
             <span

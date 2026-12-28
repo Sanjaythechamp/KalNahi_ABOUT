@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import s from './about.module.css';
+import { BASE } from './site';
 
 // Four steps beside one phone. On a wide screen the phone stays in place and its screen changes to the step
 // being read; on a narrow screen each step carries its own picture instead.
@@ -52,7 +53,7 @@ export default function Story() {
           {steps.map((step, n) => (
             <img
               key={step.shot}
-              src={'/guide/' + step.shot + '.webp'}
+              src={BASE + '/guide/' + step.shot + '.webp'}
               alt=""
               width={390}
               height={844}
@@ -76,7 +77,7 @@ export default function Story() {
             <p>{step.text}</p>
             <div className={s.phone + ' ' + s.inline}>
               <img
-                src={'/guide/' + step.shot + '.webp'}
+                src={BASE + '/guide/' + step.shot + '.webp'}
                 alt={step.alt}
                 width={390}
                 height={844}

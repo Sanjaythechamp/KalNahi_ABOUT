@@ -3,20 +3,22 @@ import Hero from './Hero';
 import Story from './Story';
 import Nav from './Nav';
 import { Player } from './Player';
-import { APP } from './site';
+import { APP, BASE } from './site';
 import s from './about.module.css';
 
 // The public page that says what kalNahi is, how to use it and where to get the Android app.
 // The app itself runs elsewhere: every link into it goes to APP.
 // The Android app is a file this site serves itself, from the public folder, so the button always downloads it.
-const APK = '/kalNahi-AI.apk';
+const APK = BASE + '/kalNahi-AI.apk';
 const APK_FACTS = 'Android app, version 1.1, 4.7 MB';
 
 // Shared links need the full address of the picture. Vercel tells the build which address the project has.
+// GitHub Pages does the same through SITE_ORIGIN, set by the workflow that publishes there.
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const origin = process.env.SITE_ORIGIN || (host ? 'https://' + host : '');
 
 export const metadata = {
-  ...(host ? { metadataBase: new URL('https://' + host) } : {}),
+  ...(origin ? { metadataBase: new URL(origin + BASE + '/') } : {}),
   title: 'kalNahi AI · Kal nahi. Aaj.',
   description:
     'An assistant for the things you keep putting off. Say what you need to do, check the plan, and kalNahi rings your phone when it is time. Download the Android app.',
