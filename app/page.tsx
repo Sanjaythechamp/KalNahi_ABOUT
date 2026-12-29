@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react';
+import { Download, Globe } from 'lucide-react';
 import Hero from './Hero';
 import Story from './Story';
 import Nav from './Nav';
@@ -43,6 +43,10 @@ const promises = [
   [
     'Say it the way you talk.',
     'English, Hindi or both in one sentence. One request can hold a task, an email and a calendar block.',
+  ],
+  [
+    'Ask it a question.',
+    'Chat is a conversation too. Ask for advice, an explanation or help with wording and kalNahi answers. Ask for something to be done and it prepares a plan.',
   ],
   [
     'Check the plan before it is saved.',
@@ -144,6 +148,10 @@ const questions = [
   [
     'Does it work on iPhone or a computer?',
     'Yes, in the browser. Open kalNahi, sign in and use it the same way. The difference is that a browser can ring only while the kalNahi tab is open. The Android app rings while it is closed.',
+  ],
+  [
+    'Can I just talk to kalNahi and ask it things?',
+    'Yes. Open the Chat tab and type or speak. A question gets an answer in the language you chose; a request such as “remind me at 6 PM” gets a plan to check. On a call you can also ask what else is on your list.',
   ],
   [
     'Why is it not on the Play Store?',
@@ -288,12 +296,20 @@ export default function Page() {
                 The Android app adds what a browser tab cannot: reminders and calls that ring while kalNahi is closed or
                 the phone is locked.
               </p>
-              <a className={s.primary + ' ' + s.onDark} href={APK} download>
-                <Download size={20} aria-hidden="true" />
-                Download for Android
-              </a>
+              <div className={s.getButtons}>
+                <a className={s.primary + ' ' + s.onDark} href={APK} download>
+                  <Download size={20} aria-hidden="true" />
+                  Download for Android
+                </a>
+                <a className={s.browser} href={APP}>
+                  <Globe size={19} aria-hidden="true" />
+                  Use it in your browser
+                </a>
+              </div>
               <p className={s.facts}>
-                {APK_FACTS}. It is not on the Play Store yet, so the phone asks you to allow the install once.
+                {APK_FACTS}. It is not on the Play Store yet, so the phone asks you to allow the install once. No
+                Android phone? kalNahi works in any browser at <a href={APP}>{APP.replace('https://', '')}</a>, and rings
+                while its tab is open.
               </p>
             </div>
             <ol className={s.install}>
