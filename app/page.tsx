@@ -10,7 +10,7 @@ import s from './about.module.css';
 // The app itself runs elsewhere: every link into it goes to APP.
 // The Android app is a file this site serves itself, from the public folder, so the button always downloads it.
 const APK = BASE + '/kalNahi-AI.apk';
-const APK_FACTS = 'Android app, version 1.1, 4.7 MB';
+const APK_FACTS = 'Android app, version 1.2, 4.8 MB';
 
 // Shared links need the full address of the picture. Vercel tells the build which address the project has.
 // GitHub Pages does the same through SITE_ORIGIN, set by the workflow that publishes there.
