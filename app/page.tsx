@@ -100,7 +100,7 @@ const alertSteps = [
 const callSettings = [
   ['Call me after', '1 minute', 'The wait between the reminder and the call. From 1 to 15 minutes.'],
   ['Ring for', '30 seconds', 'How long one call rings before it stops. From 15 to 60 seconds.'],
-  ['Call again after', '10 minutes', 'The wait before the next call when you do not answer. From 2 to 30 minutes.'],
+  ['Call again after', '2 minutes', 'The wait before the next call when you do not answer. From 2 to 30 minutes.'],
   ['Call up to', '3 times', 'How many calls one reminder gets before kalNahi gives up. From 1 to 5.'],
 ];
 
@@ -163,7 +163,7 @@ const questions = [
   ],
   [
     'What happens if I miss the call?',
-    'kalNahi calls again after 10 minutes, up to 3 times, and then marks the task “No answer”. You can change both numbers in Settings. A reminder more than an hour old no longer rings.',
+    'kalNahi calls again after 2 minutes, up to 3 times, and then marks the task “No answer”. You can change both numbers in Settings. A reminder more than an hour old no longer rings.',
   ],
   [
     'How do I get an account?',
